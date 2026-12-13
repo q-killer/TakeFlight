@@ -7,11 +7,11 @@ Cesium.Ion.defaultAccessToken = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOi
 
 // Initialize the Cesium Viewer in the 'cesiumContainer' div.
 const viewer = new Cesium.Viewer('cesiumContainer', {
-    terrainProvider: Cesium.createWorldTerrain(), // Use Cesium World Terrain
+    terrain: Cesium.Terrain.fromWorldTerrain(), // Cesium World Terrain (createWorldTerrain was removed in Cesium 1.107)
     // Use OpenStreetMap imagery provider by default
     // imageryProvider: new Cesium.OpenStreetMapImageryProvider({ url : 'https://a.tile.openstreetmap.org/' }),
     // Or use Bing Maps Aerial (requires Ion token)
-    imageryProvider: await Cesium.IonImageryProvider.fromAssetId(3), // Bing Maps Aerial, Asset ID 3 on Cesium Ion
+    baseLayer: Cesium.ImageryLayer.fromProviderAsync(Cesium.IonImageryProvider.fromAssetId(3)), // Bing Maps Aerial, Asset ID 3 on Cesium Ion (the imageryProvider option was removed in 1.107)
     // imageryProvider: await Cesium.IonImageryProvider.fromAssetId(4), // Bing Maps Aerial with Labels, Asset ID 4
     // imageryProvider: await Cesium.IonImageryProvider.fromAssetId(2), // Bing Maps Roads, Asset ID 2
 
@@ -30,7 +30,7 @@ const viewer = new Cesium.Viewer('cesiumContainer', {
 });
 
 // Optional: Add Cesium OSM Buildings
-viewer.scene.primitives.add(Cesium.createOsmBuildings());
+viewer.scene.primitives.add(await Cesium.createOsmBuildingsAsync());
 
 // Fly the camera to a starting location (e.g., near an airport)
 viewer.camera.flyTo({

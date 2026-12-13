@@ -13,8 +13,7 @@ module.exports = (env, argv) => {
         },
         output: {
             filename: 'app.js',
-            path: path.resolve(__dirname, 'dist'),
-            sourcePrefix: '' // Needed to prevent Cesium errors
+            path: path.resolve(__dirname, 'dist')
         },
         amd: {
             // Enable webpack compatibility with AMD modules like Cesium
